@@ -1,7 +1,14 @@
 "use client";
 
 import { useState, useEffect, useSyncExternalStore } from "react";
-import { IconMoon, IconSun, IconVolume, IconVolumeOff } from "@tabler/icons-react";
+import {
+  IconArrowUpRight,
+  IconBrandGithub,
+  IconMoon,
+  IconSun,
+  IconVolume,
+  IconVolumeOff,
+} from "@tabler/icons-react";
 import FloatingPhotographs from "@/components/FloatingPhotographs";
 import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { waterAudio } from "@/lib/waterAudio";
@@ -20,8 +27,8 @@ export default function Home() {
   }, [isDark]);
 
   return (
-    <main className="min-h-[170vh] pt-14 pb-28">
-      <header className="mx-auto max-w-6xl px-6">
+    <main className="min-h-[170vh] pt-14 pb-32 flex flex-col">
+      <header className="mx-auto w-full max-w-6xl px-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted">
@@ -38,6 +45,22 @@ export default function Home() {
       </header>
 
       <FloatingPhotographs id="gallery" />
+
+      <footer className="mt-auto mx-auto w-full max-w-6xl px-6 pt-8 pb-4 flex justify-center">
+        <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-muted select-none">
+          <span>Floating Photographs by</span>
+          <a
+            href="https://github.com/sourabhpy/floating-photographs"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-foreground underline underline-offset-2 hover:text-heading cursor-pointer touch-manipulation transition-colors"
+          >
+            <IconBrandGithub size={13} stroke={2.1} aria-hidden="true" />
+            <span>Sourabh Sharma</span>
+            <IconArrowUpRight size={12} stroke={2.2} aria-hidden="true" />
+          </a>
+        </div>
+      </footer>
 
       {/* Floating LiquidGlass pill: Theme mode switch + Sound toggle */}
       <div className="fixed bottom-6 inset-x-0 z-40 px-4 pointer-events-none flex items-center justify-center">
